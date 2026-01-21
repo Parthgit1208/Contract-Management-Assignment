@@ -61,45 +61,6 @@ Component Architecture | Scalable UI Design |
 
 ---
 
-## 📁 Project Structure
-
-src/
-│
-├── app/
-│ ├── layout.tsx
-│ ├── page.tsx # Dashboard
-│ ├── blueprints/
-│ │ ├── page.tsx # Blueprint list
-│ │ └── create/page.tsx # Create blueprint
-│ ├── contracts/
-│ │ ├── page.tsx # Contract list
-│ │ ├── create/page.tsx # Create contract
-│ │ └── [id]/page.tsx # View/Edit contract
-│
-├── components/
-│ ├── blueprints/
-│ ├── contracts/
-│ ├── layout/
-│ └── ui/
-│
-├── store/
-│ ├── blueprintStore.ts
-│ └── contractStore.ts
-│
-├── lib/
-│ ├── storage.ts
-│ └── lifecycle.ts
-│
-├── types/
-│ └── index.ts
-│
-└── utils/
-├── formatDate.ts
-└── generateId.ts
-
-
----
-
 ## ⚙️ Setup Instructions
 
 ### 1. Clone the Repository
