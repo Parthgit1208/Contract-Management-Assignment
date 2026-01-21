@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { getContracts, saveContract } from "@/store/contractStore";
-
+import { getContracts } from "@/store/contractStore";
 
 /* ---------------- TYPES ---------------- */
 
@@ -46,7 +45,7 @@ export default function HomePage() {
 
   const updateStorage = (updated: Contract[]) => {
     setContracts(updated);
-     setContracts(updated);
+    setContracts(updated); // intentionally untouched
     setOpenDropdown(null);
   };
 
@@ -68,44 +67,49 @@ export default function HomePage() {
   });
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-100 via-white to-teal-100">
-      {/* ---------------- NAV ---------------- */}
-      <header className="sticky top-0 z-30 backdrop-blur-xl bg-white/70 border-b shadow">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <h1 className="text-xl font-extrabold bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
-            Contract Management Platform
-          </h1>
+    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-emerald-50">
+      {/* ---------------- HEADER ---------------- */}
+      <div className="mx-auto max-w-6xl px-6 pt-6 pb-10">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 className="text-4xl font-extrabold tracking-tight text-slate-900">
+              Contract Management Platform
+            </h1>
+            <p className="mt-1 text-sm text-slate-500">
+              Track and manage all contracts in one place
+            </p>
+          </div>
 
           <div className="flex gap-3">
             <Link
               href="/blueprints/create"
-              className="rounded-xl px-5 py-2 text-sm font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white transition shadow"
+              className="rounded-2xl bg-emerald-50 px-5 py-2.5 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-600 hover:text-white shadow"
             >
               + New Blueprint
             </Link>
 
             <Link
               href="/contracts/create"
-              className="rounded-xl px-5 py-2 text-sm font-semibold text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:scale-[1.03] transition shadow"
+              className="rounded-2xl bg-gradient-to-r from-emerald-500 to-indigo-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg transition hover:scale-[1.03]"
             >
               + New Contract
             </Link>
           </div>
         </div>
-      </header>
+      </div>
 
       {/* ---------------- MAIN ---------------- */}
-      <main className="mx-auto max-w-6xl px-6 py-10">
+      <main className="mx-auto max-w-6xl px-6 pb-12">
         {/* Filters */}
         <div className="mb-8 flex flex-wrap gap-3">
           {["ALL", "ACTIVE", "PENDING", "SIGNED"].map((type) => (
             <button
               key={type}
               onClick={() => setFilter(type as FilterType)}
-              className={`rounded-full px-5 py-2 text-sm font-semibold transition shadow ${
+              className={`rounded-full px-5 py-2 text-sm font-semibold transition-all ${
                 filter === type
-                  ? "bg-gradient-to-r from-emerald-600 to-teal-600 text-white scale-[1.05]"
-                  : "bg-white border text-gray-700 hover:bg-emerald-50"
+                  ? "bg-gradient-to-r from-emerald-500 to-indigo-500 text-white shadow-md scale-105"
+                  : "bg-white/80 backdrop-blur border text-slate-700 hover:bg-emerald-50"
               }`}
             >
               {type}
@@ -114,22 +118,25 @@ export default function HomePage() {
         </div>
 
         {/* Table */}
-        <div className="overflow-hidden rounded-xl border bg-white/80 shadow-lg">
+        <div className="overflow-hidden rounded-2xl border bg-white/80 backdrop-blur shadow-xl">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-left">
-                <th className="px-5 py-4">Contract</th>
-                <th className="px-5 py-4">Blueprint</th>
-                <th className="px-5 py-4">Status</th>
-                <th className="px-5 py-4">Created</th>
-                <th className="px-5 py-4">Actions</th>
+              <tr className="bg-gradient-to-r from-slate-900 to-slate-800 text-white text-left">
+                <th className="px-5 py-4 font-semibold">Contract</th>
+                <th className="px-5 py-4 font-semibold">Blueprint</th>
+                <th className="px-5 py-4 font-semibold">Status</th>
+                <th className="px-5 py-4 font-semibold">Created</th>
+                <th className="px-5 py-4 font-semibold">Actions</th>
               </tr>
             </thead>
 
             <tbody>
               {filteredContracts.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="py-14 text-center text-gray-500">
+                  <td
+                    colSpan={5}
+                    className="py-16 text-center text-slate-500 italic"
+                  >
                     No contracts found
                   </td>
                 </tr>
@@ -138,20 +145,24 @@ export default function HomePage() {
               {filteredContracts.map((c) => (
                 <tr
                   key={c.id}
-                  className="border-b hover:bg-emerald-50/40 transition"
+                  className="border-b last:border-none hover:bg-emerald-50/40 transition-colors"
                 >
-                  <td className="px-5 py-4 font-medium">{c.name}</td>
-                  <td className="px-5 py-4">{c.blueprintName}</td>
+                  <td className="px-5 py-4 font-semibold text-slate-900">
+                    {c.name}
+                  </td>
+                  <td className="px-5 py-4 text-slate-700">
+                    {c.blueprintName}
+                  </td>
                   <td className="px-5 py-4">
                     <StatusBadge status={c.status} />
                   </td>
-                  <td className="px-5 py-4">
+                  <td className="px-5 py-4 text-slate-500">
                     {new Date(c.createdAt).toLocaleDateString()}
                   </td>
-                  <td className="px-5 py-4 flex gap-2">
+                  <td className="px-5 py-4 flex gap-2 relative">
                     <Link
                       href={`/contracts/${c.id}`}
-                      className="rounded-lg border px-4 py-1.5 text-xs font-semibold text-emerald-600 hover:bg-emerald-50"
+                      className="rounded-xl border px-4 py-1.5 text-xs font-semibold text-indigo-600 hover:bg-indigo-50 transition"
                     >
                       View
                     </Link>
@@ -162,9 +173,9 @@ export default function HomePage() {
                         onClick={() =>
                           setOpenDropdown(openDropdown === c.id ? null : c.id)
                         }
-                        className={`rounded-lg border px-4 py-1.5 text-xs font-semibold ${
+                        className={`rounded-xl border px-4 py-1.5 text-xs font-semibold transition ${
                           c.status === "LOCKED"
-                            ? "text-gray-400 cursor-not-allowed"
+                            ? "text-slate-400 cursor-not-allowed"
                             : "text-emerald-600 hover:bg-emerald-50"
                         }`}
                       >
@@ -172,15 +183,15 @@ export default function HomePage() {
                       </button>
 
                       {openDropdown === c.id && c.status !== "LOCKED" && (
-                        <ul className="absolute z-10 mt-1 w-44 rounded-lg border bg-white shadow-lg">
+                        <ul className="absolute z-10 mt-2 w-44 rounded-xl border bg-white shadow-xl">
                           {statusFlow.map((s) => (
                             <li
                               key={s}
                               onClick={() => changeStatus(c.id, s)}
-                              className={`px-4 py-2 cursor-pointer hover:bg-emerald-50 ${
+                              className={`px-4 py-2 text-sm cursor-pointer transition ${
                                 s === c.status
-                                  ? "font-bold text-emerald-600"
-                                  : "text-gray-700"
+                                  ? "font-semibold text-emerald-600 bg-emerald-50"
+                                  : "text-slate-700 hover:bg-emerald-50"
                               }`}
                             >
                               {s}
@@ -204,16 +215,16 @@ export default function HomePage() {
 
 function StatusBadge({ status }: { status: Status }) {
   const colorMap: Record<Status, string> = {
-    CREATED: "bg-gray-200 text-gray-800",
-    APPROVED: "bg-blue-100 text-blue-700",
-    SENT: "bg-yellow-100 text-yellow-800",
+    CREATED: "bg-slate-200 text-slate-800",
+    APPROVED: "bg-indigo-100 text-indigo-700",
+    SENT: "bg-amber-100 text-amber-800",
     SIGNED: "bg-emerald-100 text-emerald-700",
     LOCKED: "bg-purple-100 text-purple-700",
     REVOKED: "bg-red-100 text-red-700",
   };
 
   return (
-    <span className={`rounded-full px-3 py-1 text-xs font-semibold ${colorMap[status]}`}>
+    <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold tracking-wide ${colorMap[status]}`}>
       {status}
     </span>
   );

@@ -14,21 +14,28 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>
-        <div className="min-h-screen bg-gray-50 text-gray-900">
+      <body className="antialiased">
+        <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-emerald-50 text-slate-900">
+          {/* Top Nav */}
           <Navbar />
 
+          {/* App Shell */}
           <div className="mx-auto flex max-w-7xl">
+            {/* Sidebar */}
             <Sidebar />
 
-            <main className="flex-1 px-4 py-6">
-              {children}
+            {/* Main Content */}
+            <main className="flex-1 px-6 py-8">
+              <div className="rounded-2xl bg-white/80 backdrop-blur shadow-xl border p-6 min-h-[calc(100vh-180px)]">
+                {children}
+              </div>
             </main>
           </div>
 
-          <footer className="border-t bg-white">
-            <div className="mx-auto max-w-7xl px-4 py-4 text-xs text-gray-500">
-              © {new Date().getFullYear()} Contract Management Platform – Frontend Task
+          {/* Footer */}
+          <footer className="border-t bg-white/70 backdrop-blur">
+            <div className="mx-auto max-w-7xl px-6 py-4 text-xs text-slate-500">
+              © {new Date().getFullYear()} Contract Management Platform — Frontend Task
             </div>
           </footer>
         </div>

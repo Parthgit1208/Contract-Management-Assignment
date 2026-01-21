@@ -13,20 +13,20 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="border-b bg-white">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4">
+    <header className="sticky top-0 z-30 border-b bg-white/80 backdrop-blur">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         {/* Brand */}
-        <div className="flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-md bg-blue-600 text-sm font-semibold text-white">
+        <div className="flex items-center gap-3">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-r from-emerald-500 to-indigo-500 text-sm font-extrabold text-white shadow-md">
             C
           </div>
-          <span className="text-lg font-semibold text-gray-900">
+          <span className="text-lg font-extrabold tracking-tight text-slate-900">
             Contract Platform
           </span>
         </div>
 
         {/* Navigation */}
-        <nav className="flex items-center gap-4 text-sm">
+        <nav className="flex items-center gap-2 text-sm font-medium">
           {links.map((link) => {
             const isActive = pathname === link.href;
 
@@ -34,10 +34,10 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`rounded-md px-3 py-1.5 transition ${
+                className={`rounded-full px-4 py-2 transition-all ${
                   isActive
-                    ? "bg-blue-50 text-blue-700"
-                    : "text-gray-700 hover:bg-gray-100"
+                    ? "bg-gradient-to-r from-emerald-500 to-indigo-500 text-white shadow-md"
+                    : "text-slate-700 hover:bg-slate-100 hover:scale-[1.05]"
                 }`}
               >
                 {link.label}

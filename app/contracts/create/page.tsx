@@ -85,18 +85,23 @@ export default function CreateContractPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-100 via-white to-emerald-100">
+    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-emerald-50">
       {/* Header */}
-      <header className="sticky top-0 z-20 bg-white/90 backdrop-blur border-b shadow-sm">
-        <div className="mx-auto max-w-6xl px-6 py-4 flex justify-between items-center">
-          <h1 className="text-2xl font-bold text-slate-800">
-            Create Contract
-          </h1>
+      <header className="sticky top-0 z-20 bg-white/80 backdrop-blur border-b">
+        <div className="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between">
+          <div>
+            <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
+              Create Contract
+            </h1>
+            <p className="text-sm text-slate-500">
+              Generate a contract from an existing blueprint
+            </p>
+          </div>
 
           <button
             onClick={saveHandler}
             disabled={!contractName || !selectedBlueprintId}
-            className="rounded-xl bg-emerald-600 px-6 py-2 text-sm font-semibold text-white shadow hover:bg-emerald-700 hover:shadow-lg transition disabled:opacity-50"
+            className="rounded-2xl bg-gradient-to-r from-emerald-500 to-indigo-500 px-6 py-2.5 text-sm font-semibold text-white shadow-lg transition-all hover:shadow-xl hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Save Contract
           </button>
@@ -106,20 +111,20 @@ export default function CreateContractPage() {
       {/* Main */}
       <main className="mx-auto max-w-6xl px-6 py-10 space-y-8">
         {/* Step 1 */}
-        <div className="rounded-xl border bg-white p-6 shadow-lg">
+        <div className="rounded-2xl border bg-white/80 backdrop-blur p-6 shadow-xl">
           <h2 className="mb-4 text-sm font-semibold text-slate-800">
-            Step 1: Select Blueprint
+            Step 1 · Select Blueprint
           </h2>
 
           {blueprints.length === 0 ? (
-            <p className="text-sm text-slate-600 italic">
+            <p className="text-sm text-slate-500 italic">
               No blueprints found. Create one first.
             </p>
           ) : (
             <select
               value={selectedBlueprintId}
               onChange={(e) => handleBlueprintSelect(e.target.value)}
-              className="w-full rounded-lg border px-4 py-2 text-sm focus:ring-2 focus:ring-emerald-400 outline-none"
+              className="w-full rounded-xl border px-4 py-2.5 text-sm transition focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-400"
             >
               <option value="">Select a blueprint</option>
               {blueprints.map((bp) => (
@@ -133,13 +138,13 @@ export default function CreateContractPage() {
 
         {/* Step 2 */}
         {selectedBlueprintId && (
-          <div className="rounded-xl border bg-white p-6 shadow-lg">
+          <div className="rounded-2xl border bg-white/80 backdrop-blur p-6 shadow-xl">
             <h2 className="mb-4 text-sm font-semibold text-slate-800">
-              Step 2: Contract Details
+              Step 2 · Contract Details
             </h2>
 
             <div className="mb-6">
-              <label className="block text-xs font-medium text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-slate-600 mb-1">
                 Contract Name
               </label>
               <input
@@ -147,7 +152,7 @@ export default function CreateContractPage() {
                 value={contractName}
                 onChange={(e) => setContractName(e.target.value)}
                 placeholder="e.g. NDA with Vendor"
-                className="w-full rounded-lg border px-4 py-2 text-sm focus:ring-2 focus:ring-emerald-400 outline-none"
+                className="w-full rounded-xl border px-4 py-2.5 text-sm transition focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-400"
               />
             </div>
 
@@ -157,8 +162,11 @@ export default function CreateContractPage() {
                   values.find((v) => v.fieldId === field.id)?.value ?? "";
 
                 return (
-                  <div key={field.id}>
-                    <label className="block text-xs font-medium text-slate-700 mb-1">
+                  <div
+                    key={field.id}
+                    className="rounded-xl border bg-white p-4 shadow-sm"
+                  >
+                    <label className="block text-xs font-semibold text-slate-600 mb-1">
                       {field.label}
                     </label>
 
@@ -169,7 +177,7 @@ export default function CreateContractPage() {
                         onChange={(e) =>
                           handleValueChange(field.id, e.target.value)
                         }
-                        className="w-full rounded-lg border px-4 py-2 text-sm focus:ring-2 focus:ring-emerald-400"
+                        className="w-full rounded-xl border px-4 py-2 text-sm transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-400"
                       />
                     )}
 
@@ -180,7 +188,7 @@ export default function CreateContractPage() {
                         onChange={(e) =>
                           handleValueChange(field.id, e.target.value)
                         }
-                        className="w-full rounded-lg border px-4 py-2 text-sm focus:ring-2 focus:ring-emerald-400"
+                        className="w-full rounded-xl border px-4 py-2 text-sm transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-400"
                       />
                     )}
 
@@ -192,12 +200,12 @@ export default function CreateContractPage() {
                         onChange={(e) =>
                           handleValueChange(field.id, e.target.value)
                         }
-                        className="w-full rounded-lg border px-4 py-2 text-sm italic focus:ring-2 focus:ring-emerald-400"
+                        className="w-full rounded-xl border px-4 py-2 text-sm italic transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-400"
                       />
                     )}
 
                     {field.type === "checkbox" && (
-                      <div className="flex items-center gap-2 mt-2">
+                      <div className="flex items-center gap-3 mt-2">
                         <input
                           type="checkbox"
                           checked={Boolean(fieldValue)}

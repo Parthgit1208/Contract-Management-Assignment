@@ -18,8 +18,8 @@ export default function FieldPalette({
   onAdd: (type: FieldType) => void;
 }) {
   return (
-    <div className="rounded-lg border bg-white p-4 shadow-sm">
-      <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-gray-500">
+    <div className="rounded-2xl border bg-white/80 backdrop-blur p-4 shadow-xl">
+      <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-slate-500">
         Field Palette
       </h3>
 
@@ -28,10 +28,13 @@ export default function FieldPalette({
           <button
             key={f.type}
             onClick={() => onAdd(f.type)}
-            className="flex w-full items-center justify-between rounded-md border px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition"
+            className="group flex w-full items-center justify-between rounded-xl border bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition-all hover:shadow-md hover:scale-[1.02] hover:bg-gradient-to-r hover:from-emerald-50 hover:to-indigo-50"
           >
-            <span>{f.label}</span>
-            <span className="text-xs text-gray-400">
+            <span className="group-hover:text-slate-900">
+              {f.label}
+            </span>
+
+            <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500 group-hover:bg-white">
               {f.type}
             </span>
           </button>

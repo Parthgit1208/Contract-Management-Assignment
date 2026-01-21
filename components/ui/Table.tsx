@@ -10,18 +10,21 @@ export default function Table({
   children: ReactNode;
 }) {
   return (
-    <div className="overflow-hidden rounded-lg border bg-white">
+    <div className="overflow-hidden rounded-2xl border bg-white/80 backdrop-blur shadow-xl">
       <table className="w-full border-collapse text-sm">
-        <thead className="bg-gray-50 text-left text-xs font-semibold text-gray-600">
+        <thead className="bg-gradient-to-r from-slate-100 to-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">
           <tr>
             {headers.map((h) => (
-              <th key={h} className="px-4 py-3">
+              <th key={h} className="px-5 py-4">
                 {h}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody>{children}</tbody>
+
+        <tbody className="divide-y divide-slate-200">
+          {children}
+        </tbody>
       </table>
     </div>
   );

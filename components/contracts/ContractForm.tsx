@@ -96,13 +96,14 @@ export default function ContractForm({
   };
 
   return (
-    <div className="rounded-lg border bg-white p-6 shadow-sm">
-      <h2 className="mb-4 text-sm font-semibold text-gray-800">
+    <div className="rounded-2xl border bg-white/80 backdrop-blur p-6 shadow-xl">
+      <h2 className="mb-5 text-base font-extrabold tracking-tight text-slate-900">
         Create Contract
       </h2>
 
-      <div className="mb-4">
-        <label className="mb-1 block text-xs font-medium text-gray-700">
+      {/* Contract Name */}
+      <div className="mb-5">
+        <label className="mb-1 block text-xs font-semibold text-slate-600">
           Contract Name
         </label>
         <input
@@ -110,12 +111,13 @@ export default function ContractForm({
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="e.g. NDA with Vendor"
-          className="w-full rounded-md border px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+          className="w-full rounded-xl border px-4 py-2.5 text-sm transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-400 focus:outline-none"
         />
       </div>
 
-      <div className="mb-4">
-        <label className="mb-1 block text-xs font-medium text-gray-700">
+      {/* Blueprint Select */}
+      <div className="mb-6">
+        <label className="mb-1 block text-xs font-semibold text-slate-600">
           Blueprint
         </label>
         <select
@@ -123,7 +125,7 @@ export default function ContractForm({
           onChange={(e) =>
             handleBlueprintSelect(e.target.value)
           }
-          className="w-full rounded-md border px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+          className="w-full rounded-xl border px-4 py-2.5 text-sm transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-400 focus:outline-none"
         >
           <option value="">Select blueprint</option>
           {blueprints.map((bp) => (
@@ -134,16 +136,20 @@ export default function ContractForm({
         </select>
       </div>
 
+      {/* Dynamic Fields */}
       {fields.length > 0 && (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           {fields.map((field) => {
             const fieldValue = values.find(
               (v) => v.fieldId === field.id
             )?.value;
 
             return (
-              <div key={field.id}>
-                <label className="mb-1 block text-xs font-medium text-gray-700">
+              <div
+                key={field.id}
+                className="rounded-xl border bg-white p-4 shadow-sm"
+              >
+                <label className="mb-1 block text-xs font-semibold text-slate-600">
                   {field.label}
                 </label>
 
@@ -157,7 +163,7 @@ export default function ContractForm({
                         e.target.value
                       )
                     }
-                    className="w-full rounded-md border px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+                    className="w-full rounded-xl border px-4 py-2 text-sm transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-400 focus:outline-none"
                   />
                 )}
 
@@ -171,7 +177,7 @@ export default function ContractForm({
                         e.target.value
                       )
                     }
-                    className="w-full rounded-md border px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+                    className="w-full rounded-xl border px-4 py-2 text-sm transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-400 focus:outline-none"
                   />
                 )}
 
@@ -186,12 +192,12 @@ export default function ContractForm({
                         e.target.value
                       )
                     }
-                    className="w-full rounded-md border px-3 py-2 text-sm italic focus:border-blue-500 focus:outline-none"
+                    className="w-full rounded-xl border px-4 py-2 text-sm italic transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-400 focus:outline-none"
                   />
                 )}
 
                 {field.type === "checkbox" && (
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-3">
                     <input
                       type="checkbox"
                       checked={Boolean(fieldValue)}
@@ -201,9 +207,9 @@ export default function ContractForm({
                           e.target.checked
                         )
                       }
-                      className="h-4 w-4"
+                      className="h-4 w-4 accent-emerald-600"
                     />
-                    <span className="text-sm text-gray-600">
+                    <span className="text-sm text-slate-600">
                       Yes
                     </span>
                   </div>
@@ -214,11 +220,12 @@ export default function ContractForm({
         </div>
       )}
 
-      <div className="mt-6 flex justify-end">
+      {/* Actions */}
+      <div className="mt-8 flex justify-end">
         <button
           onClick={save}
           disabled={!name || !selectedBlueprintId}
-          className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 transition disabled:opacity-50"
+          className="rounded-xl bg-gradient-to-r from-emerald-500 to-indigo-500 px-6 py-2.5 text-sm font-semibold text-white shadow-lg transition-all hover:shadow-xl hover:scale-[1.03] disabled:opacity-50 disabled:cursor-not-allowed"
         >
           Save Contract
         </button>

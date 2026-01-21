@@ -44,16 +44,21 @@ export default function ContractsPage() {
       : contracts.filter((c) => c.status === filter);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-100 via-white to-emerald-100 px-6 py-10">
+    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-emerald-50 px-6 py-10">
       {/* Header */}
-      <div className="mx-auto max-w-6xl flex items-center justify-between mb-8">
-        <h1 className="text-3xl font-bold text-slate-800">
-          Contracts
-        </h1>
+      <div className="mx-auto max-w-6xl flex items-center justify-between mb-10">
+        <div>
+          <h1 className="text-4xl font-extrabold tracking-tight text-slate-900">
+            Contracts
+          </h1>
+          <p className="text-sm text-slate-500">
+            Manage and track contract lifecycle
+          </p>
+        </div>
 
         <Link
           href="/contracts/create"
-          className="rounded-xl bg-emerald-600 px-6 py-2.5 text-sm font-semibold text-white shadow hover:bg-emerald-700 hover:shadow-xl transition"
+          className="rounded-2xl bg-gradient-to-r from-emerald-500 to-indigo-500 px-6 py-2.5 text-sm font-semibold text-white shadow-lg transition-all hover:shadow-xl hover:scale-[1.02]"
         >
           + New Contract
         </Link>
@@ -65,10 +70,10 @@ export default function ContractsPage() {
           <button
             key={s}
             onClick={() => setFilter(s as any)}
-            className={`rounded-full px-5 py-2 text-sm font-semibold transition ${
+            className={`rounded-full px-5 py-2 text-sm font-semibold transition-all ${
               filter === s
-                ? "bg-emerald-600 text-white shadow-md"
-                : "bg-white border text-slate-700 hover:bg-emerald-50"
+                ? "bg-gradient-to-r from-emerald-500 to-indigo-500 text-white shadow-md scale-105"
+                : "bg-white/80 backdrop-blur border text-slate-700 hover:bg-emerald-50"
             }`}
           >
             {s}
@@ -77,10 +82,10 @@ export default function ContractsPage() {
       </div>
 
       {/* Table */}
-      <div className="mx-auto max-w-6xl overflow-hidden rounded-xl border bg-white shadow-lg">
+      <div className="mx-auto max-w-6xl overflow-hidden rounded-2xl border bg-white/80 backdrop-blur shadow-xl">
         <table className="w-full text-sm">
           <thead>
-            <tr className="bg-slate-800 text-white text-left">
+            <tr className="bg-gradient-to-r from-slate-900 to-slate-800 text-white text-left">
               <th className="px-5 py-4 font-semibold">Name</th>
               <th className="px-5 py-4 font-semibold">Blueprint</th>
               <th className="px-5 py-4 font-semibold">Status</th>
@@ -93,9 +98,9 @@ export default function ContractsPage() {
             {filtered.map((c) => (
               <tr
                 key={c.id}
-                className="border-b last:border-none hover:bg-slate-50 transition"
+                className="border-b last:border-none hover:bg-emerald-50/40 transition-colors"
               >
-                <td className="px-5 py-4 font-medium text-slate-900">
+                <td className="px-5 py-4 font-semibold text-slate-900">
                   {c.name}
                 </td>
 
@@ -107,12 +112,12 @@ export default function ContractsPage() {
                   <StatusBadge status={c.status} />
                 </td>
 
-                <td className="px-5 py-4 text-slate-600">
+                <td className="px-5 py-4 text-slate-500">
                   {new Date(c.createdAt).toLocaleDateString()}
                 </td>
 
                 <td className="px-5 py-4 flex gap-2 relative">
-                  <button className="rounded-lg border px-4 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition">
+                  <button className="rounded-xl border px-4 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition">
                     View
                   </button>
 
@@ -123,27 +128,27 @@ export default function ContractsPage() {
                         setOpenDropdown(openDropdown === c.id ? null : c.id)
                       }
                       disabled={c.status === "LOCKED"}
-                      className={`rounded-lg border px-4 py-1.5 text-xs font-semibold transition ${
+                      className={`rounded-xl border px-4 py-1.5 text-xs font-semibold transition-all ${
                         c.status === "LOCKED"
                           ? "text-slate-400 cursor-not-allowed"
-                          : "text-emerald-600 hover:bg-emerald-50"
+                          : "text-indigo-600 hover:bg-indigo-50 hover:scale-[1.03]"
                       }`}
                     >
                       Change Status
                     </button>
 
                     {openDropdown === c.id && c.status !== "LOCKED" && (
-                      <ul className="absolute z-10 mt-1 w-40 bg-white border rounded-md shadow-lg">
+                      <ul className="absolute z-10 mt-2 w-44 rounded-xl bg-white border shadow-xl animate-[fadeIn_0.15s_ease-out]">
                         {statusFlow.map((statusOption) => (
                           <li
                             key={statusOption}
                             onClick={() =>
                               changeStatus(c.id, statusOption)
                             }
-                            className={`px-4 py-2 text-sm cursor-pointer hover:bg-emerald-50 ${
+                            className={`px-4 py-2 text-sm cursor-pointer transition ${
                               statusOption === c.status
-                                ? "font-semibold text-emerald-600"
-                                : "text-slate-700"
+                                ? "font-semibold text-indigo-600 bg-indigo-50"
+                                : "text-slate-700 hover:bg-emerald-50"
                             }`}
                           >
                             {statusOption}
@@ -152,7 +157,7 @@ export default function ContractsPage() {
 
                         <li
                           onClick={() => changeStatus(c.id, "CREATED")}
-                          className="px-4 py-2 text-sm cursor-pointer hover:bg-red-50 text-red-600 font-semibold"
+                          className="px-4 py-2 text-sm cursor-pointer text-red-600 font-semibold hover:bg-red-50"
                         >
                           Restart Status
                         </li>
@@ -167,7 +172,7 @@ export default function ContractsPage() {
               <tr>
                 <td
                   colSpan={5}
-                  className="px-5 py-14 text-center text-slate-500 italic"
+                  className="px-5 py-16 text-center text-slate-500 italic"
                 >
                   No contracts found
                 </td>
@@ -177,7 +182,7 @@ export default function ContractsPage() {
         </table>
       </div>
 
-      <div className="h-16"></div>
+      <div className="h-16" />
     </div>
   );
 }
@@ -193,7 +198,7 @@ function StatusBadge({ status }: { status: Status }) {
 
   return (
     <span
-      className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${colorMap[status]}`}
+      className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold tracking-wide ${colorMap[status]}`}
     >
       {status}
     </span>

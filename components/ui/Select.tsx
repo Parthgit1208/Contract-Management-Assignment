@@ -13,7 +13,7 @@ export default function Select({
   return (
     <select
       {...props}
-      className={`w-full rounded-md border px-3 py-2 text-sm focus:border-blue-500 focus:outline-none ${className}`}
+      className={`w-full rounded-xl border px-4 py-2.5 text-sm text-slate-900 transition focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-400 disabled:bg-slate-100 disabled:text-slate-500 ${className}`}
     >
       {children}
     </select>

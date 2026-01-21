@@ -8,15 +8,14 @@ type ContractStatus =
   | "LOCKED"
   | "REVOKED";
 
-const STATUS_FLOW: Record<ContractStatus, ContractStatus[]> =
-  {
-    CREATED: ["APPROVED", "REVOKED"],
-    APPROVED: ["SENT"],
-    SENT: ["SIGNED", "REVOKED"],
-    SIGNED: ["LOCKED"],
-    LOCKED: [],
-    REVOKED: [],
-  };
+const STATUS_FLOW: Record<ContractStatus, ContractStatus[]> = {
+  CREATED: ["APPROVED", "REVOKED"],
+  APPROVED: ["SENT"],
+  SENT: ["SIGNED", "REVOKED"],
+  SIGNED: ["LOCKED"],
+  LOCKED: [],
+  REVOKED: [],
+};
 
 export default function LifecycleControls({
   status,
@@ -29,36 +28,35 @@ export default function LifecycleControls({
 
   if (status === "REVOKED") {
     return (
-      <p className="text-sm text-red-600">
-        This contract has been revoked and cannot proceed
-        further.
-      </p>
+      <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+        This contract has been revoked and cannot proceed further.
+      </div>
     );
   }
 
   if (status === "LOCKED") {
     return (
-      <p className="text-sm text-gray-600">
+      <div className="rounded-xl border bg-slate-100 p-4 text-sm text-slate-600">
         This contract is locked and finalized.
-      </p>
+      </div>
     );
   }
 
   if (nextStates.length === 0) {
     return (
-      <p className="text-sm text-gray-600">
+      <div className="rounded-xl border bg-slate-50 p-4 text-sm text-slate-600">
         No actions available.
-      </p>
+      </div>
     );
   }
 
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap gap-3">
       {nextStates.map((state) => (
         <button
           key={state}
           onClick={() => onChange(state)}
-          className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 transition"
+          className="rounded-xl bg-gradient-to-r from-emerald-500 to-indigo-500 px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:shadow-lg hover:scale-[1.03]"
         >
           Mark as {state}
         </button>

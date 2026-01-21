@@ -104,7 +104,7 @@ src/
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/your-username/contract-management-platform.git
+git clone https://github.com/Parthgit1208/Contract-Management-Assignment.git
 cd contract-management-platform
 
 ### 2. Install Dependencies
@@ -163,6 +163,6 @@ Scalability
     - Unit testing
 
 👤 Author
-Prathamesh Pawar
+Parth Patil
 Frontend Developer
 Project developed for hiring assignment submission.

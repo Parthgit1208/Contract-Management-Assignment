@@ -44,16 +44,21 @@ export default function BlueprintsPage() {
       : blueprints.filter((b) => b.status === filter);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-100 via-white to-emerald-100 px-6 py-10">
+    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-emerald-50 px-6 py-10">
       {/* Header */}
-      <div className="mx-auto max-w-6xl flex items-center justify-between mb-8">
-        <h1 className="text-3xl font-bold text-slate-800">
-          Blueprint Management
-        </h1>
+      <div className="mx-auto max-w-6xl flex items-center justify-between mb-10">
+        <div>
+          <h1 className="text-4xl font-extrabold tracking-tight text-slate-900">
+            Blueprint Management
+          </h1>
+          <p className="text-sm text-slate-500 mt-1">
+            Create, track and manage reusable contract templates
+          </p>
+        </div>
 
         <Link
           href="/blueprints/create"
-          className="rounded-xl bg-emerald-600 px-6 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-emerald-700 hover:shadow-xl transition"
+          className="rounded-2xl bg-gradient-to-r from-emerald-500 to-indigo-500 px-6 py-3 text-sm font-semibold text-white shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all"
         >
           + Create Blueprint
         </Link>
@@ -65,10 +70,10 @@ export default function BlueprintsPage() {
           <button
             key={s}
             onClick={() => setFilter(s as any)}
-            className={`rounded-full px-5 py-2 text-sm font-semibold transition ${
+            className={`rounded-full px-5 py-2 text-sm font-semibold transition-all ${
               filter === s
-                ? "bg-emerald-600 text-white shadow-md"
-                : "bg-white border text-slate-700 hover:bg-emerald-50"
+                ? "bg-gradient-to-r from-emerald-500 to-indigo-500 text-white shadow-md scale-105"
+                : "bg-white/70 backdrop-blur border text-slate-700 hover:bg-emerald-50"
             }`}
           >
             {s}
@@ -77,10 +82,10 @@ export default function BlueprintsPage() {
       </div>
 
       {/* Table */}
-      <div className="mx-auto max-w-6xl overflow-hidden rounded-xl border bg-white shadow-lg">
+      <div className="mx-auto max-w-6xl overflow-hidden rounded-2xl border bg-white/80 backdrop-blur shadow-xl">
         <table className="w-full text-sm">
           <thead>
-            <tr className="bg-slate-800 text-white">
+            <tr className="bg-gradient-to-r from-slate-900 to-slate-800 text-white">
               <th className="px-5 py-4 text-left font-semibold">Name</th>
               <th className="px-5 py-4 text-left font-semibold">Status</th>
               <th className="px-5 py-4 text-left font-semibold">Fields</th>
@@ -93,9 +98,9 @@ export default function BlueprintsPage() {
             {filtered.map((bp) => (
               <tr
                 key={bp.id}
-                className="border-b last:border-none hover:bg-slate-50 transition"
+                className="border-b last:border-none hover:bg-emerald-50/40 transition-colors"
               >
-                <td className="px-5 py-4 font-medium text-slate-900">
+                <td className="px-5 py-4 font-semibold text-slate-900">
                   {bp.name}
                 </td>
 
@@ -112,7 +117,7 @@ export default function BlueprintsPage() {
                 </td>
 
                 <td className="px-5 py-4 flex gap-2 relative">
-                  <button className="rounded-lg border px-4 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition">
+                  <button className="rounded-xl border px-4 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:scale-105 transition-all">
                     View
                   </button>
 
@@ -122,27 +127,27 @@ export default function BlueprintsPage() {
                         setOpenDropdown(openDropdown === bp.id ? null : bp.id)
                       }
                       disabled={bp.status === "LOCKED"}
-                      className={`rounded-lg border px-4 py-1.5 text-xs font-semibold transition ${
+                      className={`rounded-xl border px-4 py-1.5 text-xs font-semibold transition-all ${
                         bp.status === "LOCKED"
                           ? "text-slate-400 cursor-not-allowed"
-                          : "text-emerald-600 hover:bg-emerald-50"
+                          : "text-indigo-600 hover:bg-indigo-50 hover:scale-105"
                       }`}
                     >
                       Change Status
                     </button>
 
                     {openDropdown === bp.id && bp.status !== "LOCKED" && (
-                      <ul className="absolute z-10 mt-1 w-36 bg-white border rounded-md shadow-lg">
+                      <ul className="absolute z-10 mt-2 w-40 rounded-xl bg-white shadow-xl border animate-[fadeIn_0.15s_ease-out]">
                         {statusFlow.map((statusOption) => (
                           <li
                             key={statusOption}
                             onClick={() =>
                               changeStatus(bp.id, statusOption)
                             }
-                            className={`px-4 py-2 text-sm cursor-pointer hover:bg-emerald-50 ${
+                            className={`px-4 py-2 text-sm cursor-pointer transition ${
                               statusOption === bp.status
-                                ? "font-semibold text-emerald-600"
-                                : "text-slate-700"
+                                ? "font-semibold text-indigo-600 bg-indigo-50"
+                                : "text-slate-700 hover:bg-emerald-50"
                             }`}
                           >
                             {statusOption}
@@ -159,7 +164,7 @@ export default function BlueprintsPage() {
               <tr>
                 <td
                   colSpan={5}
-                  className="px-5 py-14 text-center text-slate-500 italic"
+                  className="px-5 py-16 text-center text-slate-500 italic"
                 >
                   No blueprints found
                 </td>
@@ -178,12 +183,12 @@ function StatusBadge({ status }: { status: Status }) {
     CREATED: "bg-slate-200 text-slate-800",
     SENT: "bg-sky-100 text-sky-700",
     SIGNED: "bg-emerald-100 text-emerald-700",
-    LOCKED: "bg-purple-100 text-purple-700",
+    LOCKED: "bg-indigo-100 text-indigo-700",
   };
 
   return (
     <span
-      className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${colorMap[status]}`}
+      className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold tracking-wide ${colorMap[status]}`}
     >
       {status}
     </span>

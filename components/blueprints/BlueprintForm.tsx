@@ -64,13 +64,13 @@ export default function BlueprintForm({
   };
 
   return (
-    <div className="rounded-lg border bg-white p-6 shadow-sm">
-      <h2 className="mb-4 text-sm font-semibold text-gray-800">
+    <div className="rounded-2xl border bg-white/80 backdrop-blur p-6 shadow-xl">
+      <h2 className="mb-5 text-base font-extrabold tracking-tight text-slate-900">
         Create Blueprint
       </h2>
 
-      <div className="mb-4">
-        <label className="mb-1 block text-xs font-medium text-gray-700">
+      <div className="mb-5">
+        <label className="mb-1 block text-xs font-semibold text-slate-600">
           Blueprint Name
         </label>
         <input
@@ -78,16 +78,16 @@ export default function BlueprintForm({
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="e.g. NDA Template"
-          className="w-full rounded-md border px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+          className="w-full rounded-xl border px-4 py-2.5 text-sm transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-400 focus:outline-none"
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
-        <div className="md:col-span-1">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-4">
+        <div className="md:col-span-1 rounded-xl border bg-slate-50 p-3">
           <FieldPalette onAdd={addField} />
         </div>
 
-        <div className="md:col-span-3">
+        <div className="md:col-span-3 rounded-xl border bg-white p-3 shadow-sm">
           <FieldEditor
             fields={fields}
             onUpdate={updateField}
@@ -96,11 +96,11 @@ export default function BlueprintForm({
         </div>
       </div>
 
-      <div className="mt-6 flex justify-end">
+      <div className="mt-8 flex justify-end">
         <button
           onClick={saveBlueprint}
           disabled={!name || fields.length === 0}
-          className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 transition disabled:opacity-50"
+          className="rounded-xl bg-gradient-to-r from-emerald-500 to-indigo-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg transition-all hover:shadow-xl hover:scale-[1.03] disabled:opacity-50 disabled:cursor-not-allowed"
         >
           Save Blueprint
         </button>

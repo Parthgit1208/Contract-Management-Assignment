@@ -14,9 +14,9 @@ export default function Sidebar() {
   ];
 
   return (
-    <aside className="hidden w-60 flex-shrink-0 border-r bg-white md:block">
-      <div className="p-4">
-        <h2 className="mb-3 text-xs font-semibold uppercase tracking-wide text-gray-500">
+    <aside className="hidden w-64 flex-shrink-0 border-r bg-white/80 backdrop-blur md:block">
+      <div className="p-5">
+        <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-slate-500">
           Navigation
         </h2>
 
@@ -28,13 +28,17 @@ export default function Sidebar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`block rounded-md px-3 py-2 text-sm transition ${
+                className={`group relative block rounded-xl px-4 py-2.5 text-sm font-medium transition-all ${
                   isActive
-                    ? "bg-blue-50 text-blue-700"
-                    : "text-gray-700 hover:bg-gray-100"
+                    ? "bg-gradient-to-r from-emerald-500 to-indigo-500 text-white shadow-md"
+                    : "text-slate-700 hover:bg-slate-100 hover:pl-5"
                 }`}
               >
                 {link.label}
+
+                {isActive && (
+                  <span className="absolute right-2 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-white/80" />
+                )}
               </Link>
             );
           })}

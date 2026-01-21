@@ -68,18 +68,23 @@ export default function CreateBlueprintPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-100 via-white to-emerald-100">
+    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-emerald-50">
       {/* Header */}
-      <header className="sticky top-0 z-20 bg-white/90 backdrop-blur border-b shadow-sm">
+      <header className="sticky top-0 z-20 bg-white/80 backdrop-blur border-b shadow-sm">
         <div className="mx-auto max-w-6xl px-6 py-4 flex justify-between items-center">
-          <h1 className="text-2xl font-bold text-slate-800">
-            Create Blueprint
-          </h1>
+          <div>
+            <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
+              Create Blueprint
+            </h1>
+            <p className="text-sm text-slate-500">
+              Define reusable contract templates
+            </p>
+          </div>
 
           <button
             onClick={saveHandler}
             disabled={!name || fields.length === 0}
-            className="rounded-xl bg-emerald-600 px-6 py-2 text-sm font-semibold text-white shadow hover:bg-emerald-700 hover:shadow-lg transition disabled:opacity-50"
+            className="rounded-2xl bg-gradient-to-r from-emerald-500 to-indigo-500 px-6 py-2.5 text-sm font-semibold text-white shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Save Blueprint
           </button>
@@ -89,7 +94,7 @@ export default function CreateBlueprintPage() {
       {/* Content */}
       <main className="mx-auto max-w-6xl grid grid-cols-1 md:grid-cols-3 gap-8 px-6 py-10">
         {/* Form */}
-        <div className="rounded-xl border bg-white p-6 shadow-lg">
+        <div className="rounded-2xl border bg-white/80 backdrop-blur p-6 shadow-xl">
           <h2 className="text-sm font-semibold mb-4 text-slate-700">
             Blueprint Details
           </h2>
@@ -98,7 +103,7 @@ export default function CreateBlueprintPage() {
             Blueprint Name
           </label>
           <input
-            className="w-full rounded-lg border px-3 py-2 mb-4 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400"
+            className="w-full rounded-xl border px-4 py-2.5 mb-4 text-sm transition focus:outline-none focus:ring-2 focus:ring-emerald-400"
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Employee Agreement"
@@ -109,7 +114,7 @@ export default function CreateBlueprintPage() {
           </h3>
 
           <select
-            className="w-full rounded-lg border px-3 py-2 mb-3 text-sm focus:ring-2 focus:ring-emerald-400"
+            className="w-full rounded-xl border px-4 py-2.5 mb-3 text-sm transition focus:ring-2 focus:ring-emerald-400"
             value={newFieldType}
             onChange={(e) => setNewFieldType(e.target.value as FieldType)}
           >
@@ -120,7 +125,7 @@ export default function CreateBlueprintPage() {
           </select>
 
           <input
-            className="w-full rounded-lg border px-3 py-2 mb-3 text-sm focus:ring-2 focus:ring-emerald-400"
+            className="w-full rounded-xl border px-4 py-2.5 mb-3 text-sm transition focus:ring-2 focus:ring-emerald-400"
             value={newFieldLabel}
             onChange={(e) => setNewFieldLabel(e.target.value)}
             placeholder="Field Label"
@@ -132,27 +137,27 @@ export default function CreateBlueprintPage() {
               placeholder="X"
               value={newFieldX}
               onChange={(e) => setNewFieldX(Number(e.target.value))}
-              className="rounded-lg border px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-400"
+              className="rounded-xl border px-4 py-2 text-sm transition focus:ring-2 focus:ring-emerald-400"
             />
             <input
               type="number"
               placeholder="Y"
               value={newFieldY}
               onChange={(e) => setNewFieldY(Number(e.target.value))}
-              className="rounded-lg border px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-400"
+              className="rounded-xl border px-4 py-2 text-sm transition focus:ring-2 focus:ring-emerald-400"
             />
           </div>
 
           <button
             onClick={addField}
-            className="w-full rounded-lg bg-slate-800 py-2 text-white text-sm font-semibold hover:bg-slate-900 transition"
+            className="w-full rounded-xl bg-slate-900 py-2.5 text-white text-sm font-semibold hover:bg-slate-800 hover:scale-[1.01] transition-all"
           >
             Add Field
           </button>
         </div>
 
         {/* Preview */}
-        <div className="md:col-span-2 rounded-xl border bg-white p-6 shadow-lg">
+        <div className="md:col-span-2 rounded-2xl border bg-white/80 backdrop-blur p-6 shadow-xl">
           <h2 className="text-sm font-semibold mb-4 text-slate-700">
             Fields Preview
           </h2>
@@ -166,10 +171,10 @@ export default function CreateBlueprintPage() {
               {fields.map((field, i) => (
                 <li
                   key={field.id}
-                  className="flex justify-between items-center border rounded-lg px-4 py-3 hover:bg-slate-50 transition"
+                  className="flex justify-between items-center border rounded-xl px-4 py-3 hover:bg-emerald-50/40 transition-all"
                 >
                   <div>
-                    <p className="font-medium text-sm text-slate-900">
+                    <p className="font-semibold text-sm text-slate-900">
                       {i + 1}. {field.label}
                     </p>
                     <p className="text-xs text-slate-500">
@@ -179,7 +184,7 @@ export default function CreateBlueprintPage() {
 
                   <button
                     onClick={() => removeField(field.id)}
-                    className="text-xs font-semibold text-red-600 hover:text-red-700"
+                    className="text-xs font-semibold text-red-600 hover:text-red-700 hover:underline transition"
                   >
                     Remove
                   </button>

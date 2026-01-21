@@ -20,7 +20,7 @@ export default function FieldEditor({
 }) {
   if (fields.length === 0) {
     return (
-      <div className="flex h-full items-center justify-center rounded-lg border border-dashed bg-gray-50 p-6 text-sm text-gray-500">
+      <div className="flex h-full items-center justify-center rounded-2xl border border-dashed bg-white/60 backdrop-blur p-8 text-sm text-slate-500">
         Add fields from the palette to build your blueprint.
       </div>
     );
@@ -31,9 +31,9 @@ export default function FieldEditor({
       {fields.map((field, index) => (
         <div
           key={field.id}
-          className="flex items-center gap-3 rounded-lg border bg-white p-3 shadow-sm"
+          className="flex items-center gap-4 rounded-xl border bg-white/90 backdrop-blur p-4 shadow-sm transition hover:shadow-md hover:scale-[1.01]"
         >
-          <div className="w-20 text-xs font-medium uppercase text-gray-600">
+          <div className="w-24 shrink-0 rounded-full bg-slate-100 px-3 py-1 text-center text-[11px] font-semibold uppercase tracking-wide text-slate-600">
             {field.type}
           </div>
 
@@ -43,26 +43,29 @@ export default function FieldEditor({
             onChange={(e) =>
               onUpdate(field.id, { label: e.target.value })
             }
-            className="flex-1 rounded-md border px-3 py-1.5 text-sm focus:border-blue-500 focus:outline-none"
+            className="flex-1 rounded-xl border px-4 py-2 text-sm transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-400 focus:outline-none"
           />
 
-          <input
-            type="number"
-            value={field.position.y}
-            onChange={(e) =>
-              onUpdate(field.id, {
-                position: {
-                  ...field.position,
-                  y: Number(e.target.value),
-                },
-              })
-            }
-            className="w-20 rounded-md border px-2 py-1.5 text-sm focus:border-blue-500 focus:outline-none"
-          />
+          <div className="flex items-center gap-2">
+            <span className="text-xs text-slate-500">Y</span>
+            <input
+              type="number"
+              value={field.position.y}
+              onChange={(e) =>
+                onUpdate(field.id, {
+                  position: {
+                    ...field.position,
+                    y: Number(e.target.value),
+                  },
+                })
+              }
+              className="w-20 rounded-xl border px-3 py-2 text-sm transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-400 focus:outline-none"
+            />
+          </div>
 
           <button
             onClick={() => onRemove(field.id)}
-            className="text-xs text-red-600 hover:underline"
+            className="rounded-full px-3 py-1 text-xs font-semibold text-red-600 transition hover:bg-red-50 hover:underline"
           >
             Remove
           </button>
